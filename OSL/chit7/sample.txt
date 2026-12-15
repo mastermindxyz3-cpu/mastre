@@ -1,0 +1,2 @@
+Hello from the child process.
+This file travelled through a pipe.

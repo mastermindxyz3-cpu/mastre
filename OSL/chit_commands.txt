@@ -1,0 +1,210 @@
+OSL Practical — Commands by Chit
+
+Practice commands use ~/OSL. Current video commands use ~/OSL_Practical.
+Terminal labels identify where to type a command; do not type the label.
+In nano, save with Ctrl+O, Enter, then exit with Ctrl+X.
+In less, press Space to page down and q to exit.
+For a FIFO rerun, remove old FIFOs before mkfifo (rm -f request.fifo reply.fifo).
+
+CHIT 1: Address Book
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit1
+ 2. cd ~/OSL/chit1
+ 3. pwd
+ 4. nano addressbook.sh
+ 5. ls
+ 6. chmod +x addressbook.sh
+ 7. ./addressbook.sh
+
+Commands shown in the current video:
+ 1. cd ~/OSL_Practical/chit1
+ 2. pwd
+ 3. ls
+ 4. less -N addressbook.sh
+ 5. chmod +x addressbook.sh
+ 6. ls
+ 7. ./addressbook.sh
+
+CHIT 2: Fork / Wait
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit2
+ 2. cd ~/OSL/chit2
+ 3. pwd
+ 4. nano process.c
+ 5. ls
+ 6. gcc -Wall process.c -o process
+ 7. ls
+ 8. ./process
+ 9. ./process zombie > zombie.ids &
+10. read -r parent child < zombie.ids
+11. ps -el | grep -E "[[:space:]]$child[[:space:]]+$parent[[:space:]]"
+12. wait
+13. ./process orphan > orphan.ids &
+14. wait
+15. read -r parent child < orphan.ids
+16. ps -ef | awk -v p="$child" '$2==p {print; system("ps -p "$3" -o pid,comm"); f=1} END {exit !f}'
+
+Commands shown in the current video:
+ 1. Terminal 1: cd ~/OSL_Practical/chit2
+ 2. Terminal 1: pwd
+ 3. Terminal 1: ls
+ 4. Terminal 2: cd ~/OSL_Practical/chit2
+ 5. Terminal 2: pwd
+ 6. Terminal 2: ls
+ 7. Terminal 1: less -N process.c
+ 8. Terminal 1: gcc -Wall process.c -o process
+ 9. Terminal 1: ls
+10. Terminal 1: ./process
+11. Terminal 1: ./process zombie > zombie.ids &
+12. Terminal 2: ps -el | grep '[d]efunct' | grep process
+13. Terminal 1: ./process orphan > orphan.ids &
+14. Terminal 2: ps -ef | grep '[p]rocess orphan'
+15. Terminal 2: read -r parent child < orphan.ids
+16. Terminal 2: ps -p "$(ps -o ppid= -p "$child" | tr -d " ")" -o pid,comm
+
+CHIT 3: Producer–Consumer
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit3
+ 2. cd ~/OSL/chit3
+ 3. pwd
+ 4. nano buffer.c
+ 5. ls
+ 6. gcc -Wall buffer.c -o pc -lpthread
+ 7. ls
+ 8. ./pc
+
+Commands shown in the current video:
+ 1. cd ~/OSL_Practical/chit3
+ 2. pwd
+ 3. ls
+ 4. less -N buffer.c
+ 5. gcc -Wall buffer.c -o pc -lpthread
+ 6. ls
+ 7. ./pc
+
+CHIT 4: Dining Philosophers
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit4
+ 2. cd ~/OSL/chit4
+ 3. pwd
+ 4. nano philosophers.c
+ 5. ls
+ 6. gcc -Wall philosophers.c -o dp -lpthread
+ 7. ls
+ 8. ./dp
+
+Commands shown in the current video:
+ 1. cd ~/OSL_Practical/chit4
+ 2. pwd
+ 3. ls
+ 4. less -N philosophers.c
+ 5. gcc -Wall philosophers.c -o dp -lpthread
+ 6. ls
+ 7. ./dp
+
+CHIT 5: Banker's Algorithm
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit5
+ 2. cd ~/OSL/chit5
+ 3. pwd
+ 4. nano banker.c
+ 5. ls
+ 6. gcc -Wall banker.c -o banker
+ 7. ls
+ 8. ./banker
+
+Commands shown in the current video:
+ 1. cd ~/OSL_Practical/chit5
+ 2. pwd
+ 3. ls
+ 4. less -N banker.c
+ 5. gcc -Wall banker.c -o banker
+ 6. ls
+ 7. ./banker
+
+CHIT 6: Named FIFOs
+
+Practice in ~/OSL (nano):
+ 1. Terminal 1: mkdir -p ~/OSL/chit6
+ 2. Terminal 1: cd ~/OSL/chit6
+ 3. Terminal 1: pwd
+ 4. Terminal 2: cd ~/OSL/chit6
+ 5. Terminal 2: pwd
+ 6. Terminal 1: nano fifo1.c
+ 7. Terminal 1: ls
+ 8. Terminal 2: nano fifo2.c
+ 9. Terminal 2: ls
+10. Terminal 1: gcc -Wall fifo1.c -o fifo1
+11. Terminal 1: ls
+12. Terminal 2: gcc -Wall fifo2.c -o fifo2
+13. Terminal 2: ls
+14. Terminal 2: mkfifo request.fifo reply.fifo
+15. Terminal 2: ./fifo2
+16. Terminal 1: ./fifo1
+
+Commands shown in the current video:
+ 1. Terminal 1: cd ~/OSL_Practical/chit6
+ 2. Terminal 1: pwd
+ 3. Terminal 1: ls
+ 4. Terminal 2: cd ~/OSL_Practical/chit6
+ 5. Terminal 2: pwd
+ 6. Terminal 2: ls
+ 7. Terminal 1: cat -n fifo1.c
+ 8. Terminal 2: less -N fifo2.c
+ 9. Terminal 1: gcc -Wall fifo1.c -o fifo1
+10. Terminal 1: ls
+11. Terminal 2: gcc -Wall fifo2.c -o fifo2
+12. Terminal 2: ls
+13. Terminal 2: mkfifo request.fifo reply.fifo
+14. Terminal 2: ./fifo2
+15. Terminal 1: ./fifo1
+
+CHIT 7: Unnamed Pipes
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit7
+ 2. cd ~/OSL/chit7
+ 3. pwd
+ 4. nano pipes.c
+ 5. ls
+ 6. nano sample.txt
+ 7. ls
+ 8. gcc -Wall pipes.c -o pipes
+ 9. ls
+10. ./pipes
+
+Commands shown in the current video:
+ 1. cd ~/OSL_Practical/chit7
+ 2. pwd
+ 3. ls
+ 4. less -N pipes.c
+ 5. cat -n sample.txt
+ 6. gcc -Wall pipes.c -o pipes
+ 7. ls
+ 8. ./pipes
+
+CHIT 8: Disk Scheduling
+
+Practice in ~/OSL (nano):
+ 1. mkdir -p ~/OSL/chit8
+ 2. cd ~/OSL/chit8
+ 3. pwd
+ 4. nano disk.c
+ 5. ls
+ 6. gcc -Wall disk.c -o disk
+ 7. ls
+ 8. ./disk
+
+Commands shown in the current video:
+ 1. cd ~/OSL_Practical/chit8
+ 2. pwd
+ 3. ls
+ 4. less -N disk.c
+ 5. gcc -Wall disk.c -o disk
+ 6. ls
+ 7. ./disk
